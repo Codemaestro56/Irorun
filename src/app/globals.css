@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; }
+  body { @apply text-ink antialiased; background: #e9effb; }
+  /* Soft coloured light behind everything, so the glass has something to blur */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60rem 42rem at 6% -8%, rgba(59,107,255,.32), transparent 62%),
+      radial-gradient(52rem 38rem at 100% 4%, rgba(20,184,166,.26), transparent 62%),
+      radial-gradient(50rem 36rem at 55% 108%, rgba(242,184,75,.32), transparent 62%),
+      linear-gradient(#eef3fc, #e5ecfa);
+  }
+  h1, h2, h3 { @apply font-serif font-bold tracking-normal; }
+  mark { background: rgba(232,170,56,.38); color: inherit; border-radius: 4px; padding: 0 2px; }
+  .text-gray-500, .text-gray-600 { color: #4b5675; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  /* Frosted glass on light backgrounds */
+  .glass {
+    background: rgba(255,255,255,.62);
+    -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255,255,255,.75);
+    box-shadow: 0 12px 34px -12px rgba(16,40,107,.28), inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  /* Frosted glass over photos and dark artwork */
+  .glass-dark {
+    background: rgba(8,22,56,.42);
+    -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow: 0 18px 50px -14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  /* Every existing card in the app becomes glass too */
+  .bg-surface {
+    -webkit-backdrop-filter: blur(16px) saturate(145%); backdrop-filter: blur(16px) saturate(145%);
+    box-shadow: 0 10px 30px -14px rgba(16,40,107,.25), inset 0 1px 0 rgba(255,255,255,.75);
+  }
+  .btn-primary {
+    background-image: linear-gradient(135deg, #3b6bff, #1c3f9e); color: #fff;
+    box-shadow: 0 10px 24px -8px rgba(59,107,255,.6); transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -8px rgba(59,107,255,.7); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .text-gradient { background-image: linear-gradient(90deg, #1c3f9e, #14b8a6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
